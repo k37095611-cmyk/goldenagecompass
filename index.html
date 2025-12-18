@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoldenAge Compass - Your Roadmap to Independent Living</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- High Contrast Toggle -->
+    <button id="contrastToggle" class="contrast-toggle" aria-label="Toggle High Contrast Mode">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2v20"/>
+        </svg>
+    </button>
+
+    <!-- Added Sign-In Popup that appears after 5 seconds -->
+    <div id="signinPopup" class="signin-popup" style="display: none;">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup()">&times;</button>
+            <h2 class="popup-title">Welcome Back!</h2>
+            <p class="popup-subtitle">Sign in to access exclusive features</p>
+            <form class="popup-form">
+                <div class="form-group">
+                    <label for="popup-email">Email Address</label>
+                    <input type="email" id="popup-email" placeholder="your.email@example.com" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="popup-password">Password</label>
+                    <input type="password" id="popup-password" placeholder="Enter your password" readonly>
+                </div>
+                <button type="button" class="btn-primary btn-full" onclick="redirectToSignIn()">Sign In</button>
+            </form>
+            <p class="popup-footer">Don't have an account? <a href="signin.html">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>GoldenAge Compass</h1>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="signin.html" class="btn-signin">Sign In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-split">
+            <div class="hero-side hero-home">
+                <img src="https://alnasser.solutions/wp-content/uploads/2024/07/smart-home.jpg" alt="Smart Home Living">
+            </div>
+            <div class="hero-side hero-travel">
+                <img src="https://www.hdfcergo.com/images/default-source/travel--desktop/travelbanner_seniorcitizen.jpg" alt="Senior Travel">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h2 class="hero-title">Your Roadmap to Independent Living</h2>
+            <p class="hero-subtitle">Empowering seniors with smart technology, travel opportunities, housing options, and telehealth services</p>
+            <!-- Updated button to redirect to sign-in page -->
+            <button class="btn-primary" onclick="redirectToSignIn()">Explore Resources</button>
+        </div>
+    </section>
+
+    <!-- Live Deal Ticker -->
+    <div class="deal-ticker">
+        <div class="ticker-content" id="tickerContent">
+            <span class="ticker-item">🏡 New: 2-bed apartment in Sunny Pines Community - $1,200/mo</span>
+            <span class="ticker-item">✈️ Flash Sale: Caribbean Cruise for 55+ - Save 40%</span>
+            <span class="ticker-item">🔔 Smart Fall Detection Device - Limited Time $99</span>
+            <span class="ticker-item">💊 Free First Telehealth Consultation - Code: WELLNESS2024</span>
+        </div>
+    </div>
+
+    <!-- Service Selector -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Choose Your Path</h2>
+            <div class="service-grid">
+                <div class="service-card" data-service="smart-home">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                    </div>
+                    <h3>Smart Home Tech</h3>
+                    <p>Discover devices that keep you safe, connected, and independent in your own home.</p>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-secondary" onclick="redirectToSignIn()">Learn More</button>
+                </div>
+
+                <div class="service-card" data-service="travel">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                        </svg>
+                    </div>
+                    <h3>Senior Travel</h3>
+                    <p>Explore curated travel deals designed for comfort, accessibility, and adventure.</p>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-secondary" onclick="redirectToSignIn()">Learn More</button>
+                </div>
+
+                <div class="service-card" data-service="housing">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M9 3v18"/>
+                            <path d="M3 9h18"/>
+                        </svg>
+                    </div>
+                    <h3>Housing Options</h3>
+                    <p>Find the perfect living community or affordable housing that fits your lifestyle.</p>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-secondary" onclick="redirectToSignIn()">Learn More</button>
+                </div>
+
+                <div class="service-card" data-service="telehealth">
+                    <div class="service-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3>Telehealth Services</h3>
+                    <p>Access quality healthcare from home with trusted virtual care providers.</p>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-secondary" onclick="redirectToSignIn()">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Deals Carousel -->
+    <section class="featured-deals">
+        <div class="container">
+            <h2 class="section-title">Today's Featured Deals</h2>
+            <div class="carousel" id="dealsCarousel">
+                <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="Previous">‹</button>
+                <div class="carousel-track">
+                    <div class="carousel-slide active">
+                        <div class="deal-card pulse">
+                            <div class="deal-badge">Deal of the Day</div>
+                            <img src="https://i.pcmag.com/imagery/reviews/01IOn3nFr09Fr7zw5PpBMwd-1..v1762883480.jpg" alt="Smart Display">
+                            <div class="deal-content">
+                                <h3>Echo Show 10 - Smart Display</h3>
+                                <p class="deal-price"><span class="old-price">$249.99</span> <span class="new-price">$179.99</span></p>
+                                <p>Perfect for video calls, reminders, and smart home control. Large screen with motion tracking.</p>
+                                <!-- Updated button to redirect to sign-in page -->
+                                <button class="btn-deal" onclick="redirectToSignIn()">View Deal</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="deal-card">
+                            <div class="deal-badge">Travel Special</div>
+                            <img src="https://static.vecteezy.com/system/resources/thumbnails/008/009/875/small/panoramic-holiday-landscape-luxurious-beach-resort-hotel-swimming-pool-and-beach-chairs-or-loungers-under-umbrellas-with-palm-trees-blue-sunny-sky-summer-island-seaside-travel-vacation-background-photo.jpg" alt="Resort Vacation">
+                            <div class="deal-content">
+                                <h3>All-Inclusive Resort Package</h3>
+                                <p class="deal-price"><span class="new-price">$899/person</span></p>
+                                <p>7-day Caribbean getaway with accessible accommodations, group activities, and medical support.</p>
+                                <!-- Updated button to redirect to sign-in page -->
+                                <button class="btn-deal" onclick="redirectToSignIn()">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="deal-card">
+                            <div class="deal-badge">Housing Spotlight</div>
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdsJoId-s9C4MV4_ZXJhYnt0k3DE37_atl1A&s" alt="Senior Community">
+                            <div class="deal-content">
+                                <h3>Meadowbrook Senior Community</h3>
+                                <p class="deal-price"><span class="new-price">From $1,400/mo</span></p>
+                                <p>Independent living with wellness center, social activities, and 24/7 support. Move-in specials!</p>
+                                <!-- Updated button to redirect to sign-in page -->
+                                <button class="btn-deal" onclick="redirectToSignIn()">Schedule Tour</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="Next">›</button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+    </section>
+
+    <!-- Resource Finder Tool -->
+    <section class="resource-finder">
+        <div class="container">
+            <h2 class="section-title">Find Your Perfect Resource</h2>
+            <div class="finder-tool">
+                <div class="finder-filters">
+                    <div class="filter-group">
+                        <label for="resourceType">I'm looking for:</label>
+                        <select id="resourceType" onchange="updateFinderResults()">
+                            <option value="">Select a category</option>
+                            <option value="smart-devices">Smart Home Devices</option>
+                            <option value="travel">Travel Deals</option>
+                            <option value="housing">Housing Options</option>
+                            <option value="telehealth">Telehealth Services</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="budget">Budget Range:</label>
+                        <select id="budget" onchange="updateFinderResults()">
+                            <option value="">Any Budget</option>
+                            <option value="low">Under $500</option>
+                            <option value="medium">$500 - $1,500</option>
+                            <option value="high">$1,500+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="location">Location:</label>
+                        <input type="text" id="location" placeholder="Enter city or zip code" oninput="updateFinderResults()">
+                    </div>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-primary" onclick="redirectToSignIn()">Search Resources</button>
+                </div>
+                <div class="finder-results" id="finderResults">
+                    <div class="results-placeholder">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <p>Select filters above to find your perfect resource</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Home Safety Scan CTA -->
+    <section class="safety-scan">
+        <div class="container">
+            <div class="scan-content">
+                <div class="scan-text">
+                    <h2>Not Sure What You Need?</h2>
+                    <p>Take our Virtual Home Safety Scan - a quick quiz that recommends the perfect smart devices for your home.</p>
+                    <!-- Updated button to redirect to sign-in page -->
+                    <button class="btn-primary" onclick="redirectToSignIn()">Start Safety Scan</button>
+                </div>
+                <div class="scan-visual">
+                    <img src="https://cdnint.mlphosts.com/wp-content/uploads/2025/09/image-954-1024x683.png" alt="Safety Scan">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>GoldenAge Compass</h3>
+                    <p>Empowering independent living for seniors through trusted resources and modern solutions.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#services">Smart Home Tech</a></li>
+                        <li><a href="#services">Senior Travel</a></li>
+                        <li><a href="#services">Housing Options</a></li>
+                        <li><a href="#services">Telehealth Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect With Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GoldenAge Compass. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
